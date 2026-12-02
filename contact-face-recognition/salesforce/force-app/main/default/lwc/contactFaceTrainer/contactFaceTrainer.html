@@ -1,0 +1,24 @@
+<template>
+    <lightning-card title="Learn contact photos" icon-name="standard:employee">
+        <div class="slds-p-around_medium">
+            <p class="slds-m-bottom_small">
+                Reads every Contact. Uses the rich text Photo field first. If that picture cannot be read,
+                uses the File titled Photo. Then sends the face to the Python service.
+            </p>
+            <template lwc:if={errorMessage}>
+                <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_small" role="alert">
+                    {errorMessage}
+                </div>
+            </template>
+            <lightning-button variant="brand" label="Learn contact photos" onclick={learn} disabled={running}></lightning-button>
+            <template lwc:if={running}>
+                <lightning-spinner alternative-text="Learning" size="small"></lightning-spinner>
+            </template>
+            <ul class="slds-m-top_medium slds-list_dotted">
+                <template for:each={lines} for:item="line">
+                    <li key={line.key}>{line.text}</li>
+                </template>
+            </ul>
+        </div>
+    </lightning-card>
+</template>
